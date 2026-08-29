@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://blndstnccvk3e"]
+
+[ext_resource type="Script" uid="uid://d0ahxdg57n60w" path="res://mob.gd" id="1_dy6sc"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_v5gy4"]
+size = Vector2(40, 40)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qbdty"]
+radius = 29.017237
+
+[node name="Mob" type="Area2D" unique_id=545809499]
+script = ExtResource("1_dy6sc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1037749766]
+modulate = Color(0.69041115, 0.1517356, 0.16922241, 1)
+texture = SubResource("PlaceholderTexture2D_v5gy4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=452623371]
+shape = SubResource("CircleShape2D_qbdty")

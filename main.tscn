@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ciljm0oa5l4ru"]
+
+[ext_resource type="PackedScene" uid="uid://crku7hrj6nfc" path="res://player.tscn" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://c543jfsi71wcc" path="res://main.gd" id="1_h2yge"]
+
+[node name="Main" type="Node2D" unique_id=537560404]
+script = ExtResource("1_h2yge")
+
+[node name="Player" parent="." unique_id=183979347 instance=ExtResource("1_0xm2m")]
+position = Vector2(240, 360)
+
+[node name="MobTimer" type="Timer" parent="." unique_id=578074319]
+autostart = true
+
+[node name="GameOverLabel" type="Label" parent="." unique_id=1149426439]
+visible = false
+offset_left = 100.0
+offset_top = 203.0
+offset_right = 364.0
+offset_bottom = 226.0
+text = "Game Over! Press Enter to Restart"
+
+[connection signal="hit" from="Player" to="." method="_on_player_hit"]
+[connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
